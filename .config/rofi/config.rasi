@@ -1,0 +1,75 @@
+configuration {
+    show-icons: true;
+    icon-theme: "Papirus";
+    
+    /* Changed to the Nerd Font we installed so icons work */
+    font: "JetBrainsMono Nerd Font 14";
+    
+    display-drun: "Apps";
+}
+
+/* --- DARK MODE THEME WITH TRANSPARENCY --- */
+* {
+    /* Added 'CC' to the end of the color for 80% Transparency 
+       Change 'CC' to '00' if you want it fully invisible 
+    */
+    background-color: #282A2ECC; 
+    
+    text-color:       #C5C8C6;  /* Light Text */
+    sel-bg:           #F0C674;  /* Gold Selection */
+    sel-fg:           #282A2E;  /* Dark Text for selection */
+    border-color:     #F0C674;  /* Gold Border */
+}
+
+window {
+    width: 40%;
+    border: 3px;
+    padding: 10px;
+    /* Ensure the window uses the transparent background */
+    transparency: "real";
+    background-color: #282A2ECC; 
+}
+
+element {
+    padding: 5px;
+    spacing: 10px;
+    /* Important: keep elements clear so they don't block the glass effect */
+    background-color: transparent; 
+    text-color: @text-color;
+}
+
+element-icon {
+    size: 32px; 
+    background-color: transparent;
+}
+
+element-text {
+    vertical-align: 0.5;
+    background-color: transparent;
+    text-color: inherit;
+}
+
+/* How selected items look */
+element selected {
+    background-color: @sel-bg;
+    text-color:       @sel-fg;
+    border-radius:    4px; /* Added slight curve for a modern look */
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    padding: 5px;
+    background-color: transparent;
+}
+
+prompt {
+    /* Make the "Apps" label Gold */
+    text-color: @sel-bg; 
+    padding: 0px 10px 0px 0px;
+    background-color: transparent;
+}
+
+entry {
+    text-color: @text-color;
+    background-color: transparent;
+}
